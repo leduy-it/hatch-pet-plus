@@ -1,0 +1,15 @@
+{
+  "id": "basaltuff",
+  "displayName": "Basaltuff",
+  "description": "A sturdy cliff goat with stone-gray fleece, mossy brows and pale curled horns.",
+  "spriteVersionNumber": 2,
+  "spritesheetPath": "spritesheet.webp",
+  "type": "rock",
+  "attributes": {
+    "type": "rock",
+    "hp": 51,
+    "atk": 41,
+    "def": 65,
+    "spd": 26
+  }
+}

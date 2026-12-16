@@ -1,7 +1,21 @@
-# 14 ready-to-install Codex pets
+# Codex pet collection
 
-Every pet here is **complete and validated** — a full 8×11 v2 atlas with all 9 animation lanes
-and 16 look directions. Each has its own page with lane-by-lane detail.
+Each pet has a full 8×11 v2 atlas with nine animation lanes and 16 cursor-facing frames.
+
+## Wildlife
+
+![Wildlife animation preview](../assets/wildlife-keys/wildlife-preview.gif)
+
+| Pet | Habitat and motion | Evolution |
+| --- | --- | --- |
+| [Mistrill](mistrill/pet.json) | Marsh pools. Teardrop gills and a quick hop. | Rainwarden at level 8 |
+| [Bramblekin](bramblekin/pet.json) | Forest floor. Fern plates and a deliberate gait. | Canopyback at level 10 |
+| [Cinderfin](cinderfin/pet.json) | Volcanic slopes. A coral fin and a low, fast scamper. | Furnacefin at level 12 |
+| [Lumenwing](lumenwing/pet.json) | Woodlands at dusk. Slow hovering and a wing-led greeting. | |
+| [Basaltuff](basaltuff/pet.json) | Rocky ledges. A short, steady stride and a small hop. | |
+| [Kitewisp](kitewisp/pet.json) | Windy ridges. A long glide and a curling tail. | |
+
+The [source sheets and build instructions](../assets/wildlife-keys/) are available for all nine forms.
 
 <p align="center">
   <img src="../examples/showcase-lanes.gif" width="960" alt="every pet, every lane">

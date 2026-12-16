@@ -1,0 +1,41 @@
+{
+  "id": "bramblekin",
+  "displayName": "Bramblekin",
+  "description": "A chestnut pangolin wearing fern plates that fold tight when it beds down under roots.",
+  "spriteVersionNumber": 2,
+  "spritesheetPath": "spritesheet.webp",
+  "type": "leaf",
+  "attributes": {
+    "type": "leaf",
+    "hp": 45,
+    "atk": 38,
+    "def": 56,
+    "spd": 29
+  },
+  "stages": [
+    {
+      "name": "Bramblekin",
+      "minLevel": 0,
+      "spritesheetPath": "spritesheet.webp",
+      "attributes": {
+        "type": "leaf",
+        "hp": 45,
+        "atk": 38,
+        "def": 56,
+        "spd": 29
+      }
+    },
+    {
+      "name": "Canopyback",
+      "minLevel": 10,
+      "spritesheetPath": "stage-2.webp",
+      "attributes": {
+        "type": "leaf",
+        "hp": 75,
+        "atk": 59,
+        "def": 78,
+        "spd": 36
+      }
+    }
+  ]
+}

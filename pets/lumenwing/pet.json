@@ -1,0 +1,15 @@
+{
+  "id": "lumenwing",
+  "displayName": "Lumenwing",
+  "description": "A dusk moth with an amber ruff and pale eyespots that give away its folded wings.",
+  "spriteVersionNumber": 2,
+  "spritesheetPath": "spritesheet.webp",
+  "type": "shadow",
+  "attributes": {
+    "type": "shadow",
+    "hp": 43,
+    "atk": 34,
+    "def": 33,
+    "spd": 65
+  }
+}

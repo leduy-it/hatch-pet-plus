@@ -1,0 +1,41 @@
+{
+  "id": "mistrill",
+  "displayName": "Mistrill",
+  "description": "A soft-gilled marsh amphibian that slips through morning dew and curls its tail when surprised.",
+  "spriteVersionNumber": 2,
+  "spritesheetPath": "spritesheet.webp",
+  "type": "water",
+  "attributes": {
+    "type": "water",
+    "hp": 35,
+    "atk": 28,
+    "def": 32,
+    "spd": 54
+  },
+  "stages": [
+    {
+      "name": "Mistrill",
+      "minLevel": 0,
+      "spritesheetPath": "spritesheet.webp",
+      "attributes": {
+        "type": "water",
+        "hp": 35,
+        "atk": 28,
+        "def": 32,
+        "spd": 54
+      }
+    },
+    {
+      "name": "Rainwarden",
+      "minLevel": 8,
+      "spritesheetPath": "stage-2.webp",
+      "attributes": {
+        "type": "water",
+        "hp": 62,
+        "atk": 44,
+        "def": 60,
+        "spd": 55
+      }
+    }
+  ]
+}

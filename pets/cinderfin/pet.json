@@ -1,0 +1,41 @@
+{
+  "id": "cinderfin",
+  "displayName": "Cinderfin",
+  "description": "A charcoal newt with a scalloped coral fin that scampers over warm volcanic rock.",
+  "spriteVersionNumber": 2,
+  "spritesheetPath": "spritesheet.webp",
+  "type": "fire",
+  "attributes": {
+    "type": "fire",
+    "hp": 39,
+    "atk": 48,
+    "def": 35,
+    "spd": 61
+  },
+  "stages": [
+    {
+      "name": "Cinderfin",
+      "minLevel": 0,
+      "spritesheetPath": "spritesheet.webp",
+      "attributes": {
+        "type": "fire",
+        "hp": 39,
+        "atk": 48,
+        "def": 35,
+        "spd": 61
+      }
+    },
+    {
+      "name": "Furnacefin",
+      "minLevel": 12,
+      "spritesheetPath": "stage-2.webp",
+      "attributes": {
+        "type": "fire",
+        "hp": 69,
+        "atk": 74,
+        "def": 61,
+        "spd": 63
+      }
+    }
+  ]
+}

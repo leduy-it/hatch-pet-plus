@@ -56,6 +56,18 @@ MOTIONS = {
     "volt/stage-2": Motion(145, 2, 5, 21),
 }
 
+WILDLIFE_MOTIONS = {
+    "mistrill": Motion(123, 3, 8, 24),
+    "mistrill/stage-2": Motion(143, 2, 5, 19),
+    "bramblekin": Motion(128, 2, 4, 19),
+    "bramblekin/stage-2": Motion(153, 2, 3, 12),
+    "cinderfin": Motion(121, 2, 9, 27),
+    "cinderfin/stage-2": Motion(145, 2, 7, 19),
+    "lumenwing": Motion(145, 3, 11, 23, 12),
+    "basaltuff": Motion(133, 1, 4, 16),
+    "kitewisp": Motion(143, 3, 13, 26, 11),
+}
+
 
 def largest_silhouette(sprite):
     """Drop stray alpha pixels outside the generated character."""
@@ -92,9 +104,9 @@ def largest_silhouette(sprite):
     return result.crop(mask.getbbox())
 
 
-def cell(sheet, row, col, rows):
-    left = round(col * sheet.width / 4)
-    right = round((col + 1) * sheet.width / 4)
+def cell(sheet, row, col, rows, columns=4):
+    left = round(col * sheet.width / columns)
+    right = round((col + 1) * sheet.width / columns)
     top = round(row * sheet.height / rows)
     bottom = round((row + 1) * sheet.height / rows)
     return sheet.crop((left, top, right, bottom))
@@ -103,6 +115,17 @@ def cell(sheet, row, col, rows):
 def register_keys(keys, motion):
     reference_height = median(sprite.height for sprite in keys)
     scale = min(motion.height / reference_height, 160 / max(sprite.width for sprite in keys))
+    return tuple(
+        sprite.resize((round(sprite.width * scale), round(sprite.height * scale)), Image.Resampling.NEAREST)
+        for sprite in keys
+    )
+
+def register_wildlife_keys(keys, motion):
+    scale = min(
+        motion.height / median(sprite.height for sprite in keys),
+        158 / max(sprite.width for sprite in keys),
+        (GROUND - motion.hover - motion.jump - 7) / max(sprite.height for sprite in keys),
+    )
     return tuple(
         sprite.resize((round(sprite.width * scale), round(sprite.height * scale)), Image.Resampling.NEAREST)
         for sprite in keys
@@ -172,11 +195,53 @@ def draw_looks(keys, motion):
                            stretch=round(vertical * 6), mirror=horizontal < -0.68))
     return frames[:8], frames[8:]
 
+def draw_wildlife_lanes(keys, motion):
+    neutral, first, second, wave, jump, sad, waiting, work, up, down = register_wildlife_keys(keys, motion)
+    gait = (first, first, second, second) * 2
+    steps = (0, motion.stride // 2, motion.stride, motion.stride // 2) * 2
+    lean = (0, 2, 3, 1, 0, 2, 3, 1)
+    phase = (0, 1, 1, 0, -1, -1)
+    heights = (0, motion.jump // 2, motion.jump, motion.jump // 2, 0)
+    lanes = [
+        [pose(neutral, motion, stretch=breath * motion.breathing,
+              rise=max(breath, 0) if motion.hover else 0) for breath in phase],
+        [pose(key, motion, rise=rise, lean=tilt) for key, rise, tilt in zip(gait, steps, lean)],
+        [pose(key, motion, rise=rise, lean=-tilt, mirror=True)
+         for key, rise, tilt in zip(gait, steps, lean)],
+        [pose(neutral, motion), pose(wave, motion, lean=2),
+         pose(wave, motion, lean=-2, stretch=1), pose(neutral, motion)],
+        [pose(key, motion, stretch=size, rise=rise)
+         for key, size, rise in zip((neutral, neutral, jump, jump, neutral), (-5, 2, 0, -3, -4), heights)],
+        [pose(key, motion, stretch=-drop, lean=tilt) for key, drop, tilt in (
+            (neutral, 2, 0), (sad, 1, -2), (sad, 3, -3), (sad, 4, -1),
+            (sad, 4, 1), (sad, 2, 1), (sad, 0, 0), (neutral, 2, 0),
+        )],
+        [pose(waiting, motion, lean=tilt, stretch=size) for tilt, size in (
+            (0, 0), (2, 1), (3, 2), (1, 1), (-1, 0), (0, -1),
+        )],
+        [pose(work, motion, lean=tilt, stretch=size) for tilt, size in (
+            (1, 0), (3, -1), (5, -2), (3, -1), (1, 0), (2, 1),
+        )],
+        [pose(key, motion, lean=tilt) for key, tilt in (
+            (waiting, 0), (waiting, 3), (down, 2), (down, 0), (waiting, -2), (waiting, -1),
+        )],
+    ]
+    looks = []
+    for index in range(16):
+        horizontal = sin(index * pi / 8)
+        vertical = cos(index * pi / 8)
+        if abs(horizontal) > 0.80:
+            key, mirror = first, horizontal < 0
+        elif vertical > 0:
+            key, mirror = up, horizontal < -0.2
+        else:
+            key, mirror = down, horizontal < -0.2
+        looks.append(pose(key, motion, lean=round(horizontal * 7),
+                          stretch=round(vertical * 2), mirror=mirror))
+    return [*lanes, looks[:8], looks[8:]]
 
-def save_atlas(pet, keys, root):
-    motion = MOTIONS[pet]
-    frames = draw_lanes(keys, motion)
-    frames.extend(draw_looks(keys, motion))
+
+def save_atlas(pet, frames, root):
     if tuple(map(len, frames)) != COUNTS:
         raise ValueError(f"{pet}: unexpected animation row lengths")
     atlas = Image.new("RGBA", (8 * CELL_WIDTH, 11 * CELL_HEIGHT))
@@ -188,6 +253,19 @@ def save_atlas(pet, keys, root):
     output.parent.mkdir(parents=True, exist_ok=True)
     atlas.save(output, lossless=True, exact=True, quality=90, method=5)
     return frames
+
+def build_wildlife(source_root, pets_root):
+    samples = []
+    for pet, motion in WILDLIFE_MOTIONS.items():
+        basename = pet.replace("/", "-")
+        sheet = Image.open(source_root / f"{basename}.webp").convert("RGBA")
+        keys = [
+            largest_silhouette(cell(sheet, row, col, 2, columns=5))
+            for row in range(2) for col in range(5)
+        ]
+        frames = save_atlas(pet, draw_wildlife_lanes(keys, motion), pets_root)
+        samples.append((pet, frames[0][0]))
+    return samples
 
 
 def save_sample(samples, output):
@@ -207,7 +285,13 @@ def main():
     parser.add_argument("keys", type=Path, help="Directory with lineups 1.webp to 5.webp")
     parser.add_argument("pets", type=Path, help="Destination pets directory")
     parser.add_argument("--sample", type=Path)
+    parser.add_argument("--wildlife", action="store_true", help="Build the ten-pose wildlife packs")
     args = parser.parse_args()
+    if args.wildlife:
+        samples = build_wildlife(args.keys, args.pets)
+        if args.sample:
+            save_sample(samples, args.sample)
+        return
     samples = []
     for index, group in enumerate(GROUPS, 1):
         sheet = Image.open(args.keys / f"{index}.webp").convert("RGBA")
@@ -215,7 +299,8 @@ def main():
             keys = [largest_silhouette(cell(sheet, row, col, len(group))) for col in range(4)]
             if name == "firetail":
                 keys[1:3] = [ImageOps.mirror(sprite) for sprite in keys[1:3]]
-            frames = save_atlas(name, keys, args.pets)
+            motion = MOTIONS[name]
+            frames = save_atlas(name, [*draw_lanes(keys, motion), *draw_looks(keys, motion)], args.pets)
             samples.append((name, frames[0][0]))
     if args.sample:
         save_sample(samples, args.sample)

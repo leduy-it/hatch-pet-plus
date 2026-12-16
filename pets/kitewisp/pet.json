@@ -1,0 +1,15 @@
+{
+  "id": "kitewisp",
+  "displayName": "Kitewisp",
+  "description": "A cream-and-jade glider that rides windy ridgelines with its curled tail held out for balance.",
+  "spriteVersionNumber": 2,
+  "spritesheetPath": "spritesheet.webp",
+  "type": "wind",
+  "attributes": {
+    "type": "wind",
+    "hp": 36,
+    "atk": 33,
+    "def": 31,
+    "spd": 72
+  }
+}
