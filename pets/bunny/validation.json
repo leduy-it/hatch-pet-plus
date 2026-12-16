@@ -1,8 +1,8 @@
 {
   "ok": true,
   "file": "spritesheet.webp",
-  "encoded_bytes": 1582954,
-  "sha256": "a1ad9008a9aa2d75b364a59fa3ec4312c6b64795710b6c6b0ccf661b529be036",
+  "encoded_bytes": 1588314,
+  "sha256": "7b3ef01274a378502fb929f0cb8e31ffa037ff422e4eebe062d709d80143d8b8",
   "format": "WEBP",
   "mode": "RGBA",
   "columns": 8,
@@ -523,7 +523,7 @@
       "row": 7,
       "column": 0,
       "used": true,
-      "nontransparent_pixels": 8999,
+      "nontransparent_pixels": 9234,
       "opaque_chroma_key_pixels": 0,
       "chroma_fringe_pixels": 0
     },
@@ -532,7 +532,7 @@
       "row": 7,
       "column": 1,
       "used": true,
-      "nontransparent_pixels": 9033,
+      "nontransparent_pixels": 9184,
       "opaque_chroma_key_pixels": 0,
       "chroma_fringe_pixels": 0
     },
@@ -541,7 +541,7 @@
       "row": 7,
       "column": 2,
       "used": true,
-      "nontransparent_pixels": 8987,
+      "nontransparent_pixels": 9201,
       "opaque_chroma_key_pixels": 0,
       "chroma_fringe_pixels": 0
     },
@@ -550,7 +550,7 @@
       "row": 7,
       "column": 3,
       "used": true,
-      "nontransparent_pixels": 9059,
+      "nontransparent_pixels": 9217,
       "opaque_chroma_key_pixels": 0,
       "chroma_fringe_pixels": 0
     },
@@ -559,7 +559,7 @@
       "row": 7,
       "column": 4,
       "used": true,
-      "nontransparent_pixels": 9018,
+      "nontransparent_pixels": 9298,
       "opaque_chroma_key_pixels": 0,
       "chroma_fringe_pixels": 0
     },
@@ -568,7 +568,7 @@
       "row": 7,
       "column": 5,
       "used": true,
-      "nontransparent_pixels": 9072,
+      "nontransparent_pixels": 9318,
       "opaque_chroma_key_pixels": 0,
       "chroma_fringe_pixels": 0
     },

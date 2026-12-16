@@ -23,7 +23,7 @@
 | <img src="previews/jumping.gif" width="76"> | `jumping` | **you hover it** <br><sub>crouch, lift, then land with both feet visible</sub> | 5 | 162px |
 | <img src="previews/failed.gif" width="76"> | `failed` | Codex failed or was cancelled <br><sub>deflated, disappointed</sub> | 8 | 162px |
 | <img src="previews/waiting.gif" width="76"> | `waiting` | Codex is blocked on you <br><sub>an expectant, asking pose</sub> | 6 | 162px |
-| <img src="previews/running.gif" width="76"> | `running` | Codex is working <br><sub>alternating taps on a graphite laptop, with a blink and a gentle smile</sub> | 6 | 150px |
+| <img src="previews/running.gif" width="76"> | `running` | Codex is working <br><sub>Gracies leans into the keys with one floppy ear, then looks up with a little grin</sub> | 6 | 150px |
 | <img src="previews/review.gif" width="76"> | `review` | Codex is reviewing output <br><sub>leaning in, inspecting</sub> | 6 | 161px |
 
 Rows 9 and 10 are the **16 look directions**: as you move your cursor, the pet's head turns to follow it, in 22.5° steps.
