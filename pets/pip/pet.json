@@ -1,7 +1,7 @@
 {
   "id": "pip",
   "displayName": "Pip",
-  "description": "Pip — a Codex pet.",
+  "description": "An eager seedling with two broad leaves and a wave bigger than its body.",
   "spriteVersionNumber": 2,
   "spritesheetPath": "spritesheet.webp"
 }

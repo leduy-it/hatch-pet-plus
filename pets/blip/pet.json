@@ -1,7 +1,19 @@
 {
   "id": "blip",
   "displayName": "Blip",
-  "description": "Blip — a Codex pet.",
+  "description": "A curious pocket lamp who grows into Beacon, a quiet guide for friends who lose their way.",
   "spriteVersionNumber": 2,
-  "spritesheetPath": "spritesheet.webp"
+  "spritesheetPath": "spritesheet.webp",
+  "stages": [
+    {
+      "name": "Blip",
+      "minLevel": 0,
+      "spritesheetPath": "spritesheet.webp"
+    },
+    {
+      "name": "Beacon",
+      "minLevel": 8,
+      "spritesheetPath": "stage-2.webp"
+    }
+  ]
 }

@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "file": "stage-2.webp",
+  "encoded_bytes": 482468,
+  "sha256": "84a3b79d9d59945058324662b4fcfb4faae36d90b59bdecd300364878bfd327c",
+  "format": "WEBP",
+  "mode": "RGBA",
+  "columns": 8,
+  "rows": 11,
+  "sprite_version_number": 2,
+  "width": 1536,
+  "height": 2288,
+  "transparent_rgb_residue_pixels": 0,
+  "errors": [],
+  "warnings": []
+}

@@ -1,7 +1,7 @@
 {
   "id": "dewel",
   "displayName": "Dewel",
-  "description": "Dewel — a Codex pet.",
+  "description": "A curious water sprite with sea-glass gills and a buoyant little hop.",
   "spriteVersionNumber": 2,
   "spritesheetPath": "spritesheet.webp",
   "type": "water",

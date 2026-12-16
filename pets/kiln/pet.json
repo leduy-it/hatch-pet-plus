@@ -1,7 +1,7 @@
 {
   "id": "kiln",
   "displayName": "Kiln",
-  "description": "Kiln — a Codex pet.",
+  "description": "A warm terracotta jar who shuffles carefully to keep its lid in place.",
   "spriteVersionNumber": 2,
   "spritesheetPath": "spritesheet.webp"
 }

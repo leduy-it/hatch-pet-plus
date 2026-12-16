@@ -87,11 +87,9 @@ if [ "$DO_PET" = 1 ]; then
     src="$REPO_DIR/pets/$p"
     if [ ! -f "$src/pet.json" ]; then say "no such pet: $p  (try ./install.sh --list)"; continue; fi
 
-    # `|| true` is load-bearing: `ls` exits non-zero whenever one of the two patterns
-    # does not match — which is ALWAYS, since a pet is either legacy or evolving, never
-    # both — and `set -e` would abort the whole installer on the first pet.
-    sheets=$(ls "$src"/spritesheet.webp "$src"/stage-*.webp 2>/dev/null || true)
-    if [ -z "$sheets" ]; then say "$p has no spritesheet — skipped"; continue; fi
+    first_sheet="$src/spritesheet.webp"
+    if [ -f "$src/stage-1.webp" ]; then first_sheet="$src/stage-1.webp"; fi
+    if [ ! -f "$first_sheet" ]; then say "$p has no spritesheet — skipped"; continue; fi
 
     # ---- Codex ----------------------------------------------------------------
     # Codex has never heard of `stages`, and its manifest parser is closed — so rather
@@ -100,8 +98,8 @@ if [ "$DO_PET" = 1 ]; then
     # show anything else; it does not level pets up.
     petdir="$CODEX_HOME/pets/$p"
     mkdir -p "$petdir"
-    if [ -f "$src/stage-1.webp" ]; then
-      cp "$src/stage-1.webp" "$petdir/spritesheet.webp"
+    if [ -f "$src/stage-1.webp" ] || [ -f "$src/stage-2.webp" ]; then
+      cp "$first_sheet" "$petdir/spritesheet.webp"
       python3 - "$src/pet.json" "$petdir/pet.json" <<'PY'
 import json, sys
 pet = json.load(open(sys.argv[1]))
@@ -120,8 +118,9 @@ PY
       evodir="$HOME/.agentpet/pets/$p"
       mkdir -p "$evodir"
       cp "$src/pet.json" "$evodir/"
-      # shellcheck disable=SC2086
-      cp $sheets "$evodir/"
+      for sheet in "$src"/spritesheet.webp "$src"/stage-*.webp; do
+        if [ -f "$sheet" ]; then cp "$sheet" "$evodir/"; fi
+      done
       say "$p -> $petdir (stage 1)  +  $evodir (evolving)"
     elif [ -f "$src/stage-2.webp" ]; then
       say "$p -> $petdir  (stage 1 — Codex cannot evolve a pet; install evolvepet for that)"

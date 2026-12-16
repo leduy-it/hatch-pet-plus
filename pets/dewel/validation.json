@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "file": "spritesheet.webp",
+  "encoded_bytes": 585534,
+  "sha256": "edbd52aa8fb768d5a5ab8962ed1a63b826f630ffb23f7e45a4f22d9405567977",
+  "format": "WEBP",
+  "mode": "RGBA",
+  "columns": 8,
+  "rows": 11,
+  "sprite_version_number": 2,
+  "width": 1536,
+  "height": 2288,
+  "transparent_rgb_residue_pixels": 0,
+  "errors": [],
+  "warnings": []
+}

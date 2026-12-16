@@ -1,7 +1,7 @@
 {
   "id": "grove-evo",
   "displayName": "Pip",
-  "description": "Pip — a sprout that grows, as you do, from a seedling into a mossy grove-creature.",
+  "description": "Pip is a fearless seedling who grows into Mossback, a patient keeper of tiny mushrooms.",
   "spriteVersionNumber": 2,
   "spritesheetPath": "stage-1.webp",
   "stages": [

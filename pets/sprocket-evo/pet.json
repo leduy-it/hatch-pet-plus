@@ -1,7 +1,7 @@
 {
   "id": "sprocket-evo",
   "displayName": "Sprocket",
-  "description": "Sprocket — a desk robot that upgrades its own graphics the more you code. It evolves by re-rendering itself at higher fidelity.",
+  "description": "A single-lens tinkerer who grows from an arcade watchman into a seasoned workshop mechanic.",
   "spriteVersionNumber": 2,
   "spritesheetPath": "stage-1.webp",
   "stages": [

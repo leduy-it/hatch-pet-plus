@@ -1,7 +1,7 @@
 {
   "id": "nimbus",
   "displayName": "Nimbus",
-  "description": "Nimbus — a Codex pet.",
+  "description": "A soft cloud lamb who floats a little above the floor and loves a slow bounce.",
   "spriteVersionNumber": 2,
   "spritesheetPath": "spritesheet.webp"
 }

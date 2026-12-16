@@ -1,7 +1,7 @@
 {
   "id": "bot-plush",
   "displayName": "Sprocket Plush",
-  "description": "Sprocket Plush — a Codex pet.",
+  "description": "A plum felt robot with a stitched patch and an unhurried wave.",
   "spriteVersionNumber": 2,
   "spritesheetPath": "spritesheet.webp"
 }

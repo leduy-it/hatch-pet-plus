@@ -1,7 +1,7 @@
 {
   "id": "volt",
   "displayName": "Volt",
-  "description": "Volt — an evolving electric-type Codex pet. Reaches level 10 to become Anodane.",
+  "description": "A striped ball of restless energy who grows into Anodane, a steady guardian with a cobalt core.",
   "spriteVersionNumber": 2,
   "spritesheetPath": "stage-1.webp",
   "stages": [

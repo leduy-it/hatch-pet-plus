@@ -1,7 +1,7 @@
 {
   "id": "bot-clay",
   "displayName": "Sprocket Clay",
-  "description": "Sprocket Clay — a Codex pet.",
+  "description": "A round ceramic potter who takes slow steps and greets every guest.",
   "spriteVersionNumber": 2,
   "spritesheetPath": "spritesheet.webp"
 }

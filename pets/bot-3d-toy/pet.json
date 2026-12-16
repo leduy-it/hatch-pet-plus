@@ -1,7 +1,7 @@
 {
   "id": "bot-3d-toy",
   "displayName": "Sprocket Toy",
-  "description": "Sprocket Toy — a Codex pet.",
+  "description": "A trusty workshop mechanic with chipped blue enamel and a bright brass lens.",
   "spriteVersionNumber": 2,
   "spritesheetPath": "spritesheet.webp"
 }

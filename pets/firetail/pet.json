@@ -1,7 +1,7 @@
 {
   "id": "firetail",
   "displayName": "Firetail",
-  "description": "Firetail — a Codex pet.",
+  "description": "A low-slung ember gecko who scampers on quick feet and warms cold stones with its tail.",
   "spriteVersionNumber": 2,
   "spritesheetPath": "spritesheet.webp",
   "type": "fire",
