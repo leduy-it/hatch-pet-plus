@@ -215,8 +215,8 @@ cd hatch-pet-plus
 ./install.sh                 # plugin, both hosts
 ./install.sh --codex         # Codex only
 ./install.sh --claude        # Claude Code only
-./install.sh --list          # list the 21 pet packs
-./install.sh --pet           # install ALL 21 pet packs
+./install.sh --list          # list the current pet collection
+./install.sh --pet           # install the current pet collection
 ./install.sh --pet mossback  # install one
 ```
 
@@ -229,8 +229,8 @@ single `skills/` folder, so it installs into either host.
 ### The pets
 
 ```bash
-./install.sh --pet mossback     # or any of the 21 packs
-./install.sh --pet              # all of them
+./install.sh --pet mossback     # install one pack
+./install.sh --pet              # install the current collection
 ```
 
 Then **Codex Settings → Appearance / Pets → pick one**, and `/pet` to wake it.

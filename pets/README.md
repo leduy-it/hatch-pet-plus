@@ -2,7 +2,7 @@
 
 Each pet has a full 8×11 v2 atlas with nine animation lanes and 16 cursor-facing frames.
 
-## Wildlife · 10 species and 5 evolved forms
+## Wildlife
 
 ![Wildlife animation preview](../assets/wildlife-keys/wildlife-preview.gif)
 
@@ -18,24 +18,16 @@ Each pet has a full 8×11 v2 atlas with nine animation lanes and 16 cursor-facin
 | [Siltpuff](siltpuff/pet.json) | Desert dunes. A striped hood and broad digging paws. | Dunekeeper at level 11 |
 | [Aurorail](aurorail/pet.json) | Ridgelines. A feather tuft, ribbon tail and a fluttering hop. | |
 | [Saltorch](saltorch/pet.json) | Salt pans. Rounded salt crystals and short, apricot-colored legs. | |
+| [Glasswake](glasswake/pet.json) | Sheltered coastal water. A scalloped bell pulses over short curled arms. | |
+| [Knotling](knotling/pet.json) | Fallen branches. Six quick feet and a thread-wrapped body. | |
 
 Source sheets and build instructions are available for [the first wildlife release](../assets/wildlife-keys/) and [Shore and Dunes](../assets/shore-and-dunes-keys/).
 
-<p align="center">
-  <img src="../examples/showcase-lanes.gif" width="960" alt="every pet, every lane">
-</p>
-
-## The pets
+## More companions
 
 | | pet | style | |
 |---|---|---|---|
 | <img src="blip/hero.gif" width="64"> | **[Blip](blip/)** | `flat-vector` |  |
-| <img src="bot-3d-toy/hero.gif" width="64"> | **[Sprocket Toy](bot-3d-toy/)** | `3d-toy` |  |
-| <img src="bot-clay/hero.gif" width="64"> | **[Sprocket Clay](bot-clay/)** | `clay` |  |
-| <img src="bot-flat-vector/hero.gif" width="64"> | **[Sprocket Vector](bot-flat-vector/)** | `flat-vector` |  |
-| <img src="bot-pixel/hero.gif" width="64"> | **[Sprocket Pixel](bot-pixel/)** | `pixel` |  |
-| <img src="bot-plush/hero.gif" width="64"> | **[Sprocket Plush](bot-plush/)** | `plush` |  |
-| <img src="bot-sticker/hero.gif" width="64"> | **[Sprocket Sticker](bot-sticker/)** | `sticker` |  |
 | <img src="bunny/hero.gif" width="64"> | **[Bunny](bunny/)** | `pixel` |  |
 | <img src="inko/hero.gif" width="64"> | **[Inko](inko/)** | `painterly` |  |
 | <img src="kiln/hero.gif" width="64"> | **[Kiln](kiln/)** | `clay` |  |
@@ -52,9 +44,8 @@ Source sheets and build instructions are available for [the first wildlife relea
   <img src="../examples/showcase-evolution.gif" width="620" alt="evolving pets">
 </p>
 
-A stage does not have to be *new* art — it just has to be a full atlas, and we already ship
-14 of them. These pets **chain existing atlases as their stages**, so they evolve as you level
-up without a single image being generated. Define your own in one small JSON file:
+A full atlas can serve as an evolution stage. These pets chain existing atlases as they level
+up. Define your own line in a JSON file and run:
 `scripts/assemble_evolution_line.py <line.json>`.
 
 | | line | evolves |
@@ -62,13 +53,22 @@ up without a single image being generated. Define your own in one small JSON fil
 | <img src="grove-evo/hero.gif" width="64"> | **[Pip](grove-evo/)** | Pip (Lv 0) → Mossback (Lv 12) |
 | <img src="sprocket-evo/hero.gif" width="64"> | **[Sprocket](sprocket-evo/)** | Sprocket 8-bit (Lv 0) → Sprocket Vector (Lv 8) → Sprocket HD (Lv 20) |
 
+<details>
+<summary>Archived standalone Sprocket packs</summary>
+
+[Toy](bot-3d-toy/) · [Clay](bot-clay/) · [Vector](bot-flat-vector/) · [Pixel](bot-pixel/) · [Plush](bot-plush/) · [Sticker](bot-sticker/)
+
+Install an archived variant by its original ID, for example `./install.sh --pet bot-plush`.
+
+</details>
+
 ---
 
 ## Install
 
 ```bash
 ./install.sh --pet <name>     # one
-./install.sh --pet            # all of them
+./install.sh --pet            # current collection
 ```
 
 An evolving pet installs its first form into Codex (which cannot level pets up) and, if you have

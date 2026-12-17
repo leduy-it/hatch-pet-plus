@@ -2,7 +2,8 @@
 # Local install for the hatch-pet-plus plugin (Codex + Claude Code) and the Bunny pet.
 #
 #   ./install.sh              install plugin into both hosts (whichever are present)
-#   ./install.sh --pet        also install the Bunny pet into ~/.codex/pets/
+#   ./install.sh --pet        install the current pet collection
+#   ./install.sh --pet <id>   install a specific pet pack
 #   ./install.sh --codex      Codex only
 #   ./install.sh --claude     Claude Code only
 set -euo pipefail
@@ -14,6 +15,19 @@ PLUGIN_NAME="hatch-pet-plus"
 CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 CLAUDE_HOME="${CLAUDE_HOME:-$HOME/.claude}"
 
+list_pets() {
+  local folder pet_id
+  for folder in "$REPO_DIR"/pets/*/; do
+    [ -f "$folder/pet.json" ] || continue
+    pet_id="${folder%/}"
+    pet_id="${pet_id##*/}"
+    case "$pet_id" in
+      bot-3d-toy|bot-clay|bot-flat-vector|bot-pixel|bot-plush|bot-sticker) continue ;;
+    esac
+    printf '%s\n' "$pet_id"
+  done
+}
+
 DO_CODEX=1; DO_CLAUDE=1; DO_PET=0; PET_NAME=""
 prev=""
 for a in "$@"; do
@@ -21,7 +35,7 @@ for a in "$@"; do
     --codex)  DO_CLAUDE=0 ;;
     --claude) DO_CODEX=0 ;;
     --pet)    DO_PET=1 ;;
-    --list)   ls "$REPO_DIR/pets" 2>/dev/null | grep -v '\.md$' | sed 's/^/  /'; exit 0 ;;
+    --list)   list_pets | sed 's/^/  /'; exit 0 ;;
     -h|--help) sed -n '2,10p' "$0"; exit 0 ;;
     *)        [ "$prev" = "--pet" ] && PET_NAME="$a" ;;
   esac
@@ -81,9 +95,10 @@ fi
 
 # ------------------------------------------------------------------ pet
 if [ "$DO_PET" = 1 ]; then
-  pets="${PET_NAME:-$(ls "$REPO_DIR/pets" | grep -v '\.md$')}"
+  pets="${PET_NAME:-$(list_pets)}"
   echo "Pets"
-  for p in $pets; do
+  while IFS= read -r p; do
+    [ -n "$p" ] || continue
     src="$REPO_DIR/pets/$p"
     if [ ! -f "$src/pet.json" ]; then say "no such pet: $p  (try ./install.sh --list)"; continue; fi
 
@@ -127,7 +142,7 @@ PY
     else
       say "$p -> $petdir"
     fi
-  done
+  done <<< "$pets"
   say ""
   say "enable one: Codex Settings -> Appearance / Pets   (then /pet)"
   say "or set it directly in ~/.codex/config.toml:  selected-avatar-id = \"<name>\""
