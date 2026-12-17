@@ -20,7 +20,7 @@
 | <img src="previews/running-right.gif" width="76"> | `running-right` | **you drag it right** <br><sub>travels right with a walking cadence</sub> | 8 | 158px |
 | <img src="previews/running-left.gif" width="76"> | `running-left` | **you drag it left** <br><sub>the mirror of running-right</sub> | 8 | 158px |
 | <img src="previews/waving.gif" width="76"> | `waving` | greeting <br><sub>a friendly wave</sub> | 4 | 160px |
-| <img src="previews/jumping.gif" width="76"> | `jumping` | **you hover it** <br><sub>a small joyful hop — the most-seen animation</sub> | 5 | 159px |
+| <img src="previews/jumping.gif" width="76"> | `jumping` | **you hover it** <br><sub>the whole lantern lifts, the hood tips follow, and the brass foot returns to the idle height</sub> | 5 | 155–164px |
 | <img src="previews/failed.gif" width="76"> | `failed` | Codex failed or was cancelled <br><sub>deflated, disappointed</sub> | 8 | 159px |
 | <img src="previews/waiting.gif" width="76"> | `waiting` | Codex is blocked on you <br><sub>an expectant, asking pose</sub> | 6 | 159px |
 | <img src="previews/running.gif" width="76"> | `running` | Codex is working / thinking <br><sub>focused effort — *not* foot-running</sub> | 6 | 159px |
@@ -28,7 +28,7 @@
 
 Rows 9 and 10 are the **16 look directions**: as you move your cursor, the pet's head turns to follow it, in 22.5° steps.
 
-The pet is drawn the **same size in every lane** (spread 1%), so it does not visibly resize when you hover or drag it.
+The jump keeps the idle scale and lifts 36 pixels at its peak. All five poses leave room around the brass ring and foot.
 
 ## All 11 rows
 
@@ -50,7 +50,7 @@ wisp PASS key=#00FF00 lean=0.0% ring=10% spread=1%
   <img src="base.png" width="260" alt="canonical base">
 </p>
 
-Every one of the 88 drawings in the atlas was generated against this single canonical reference, which is what keeps the identity stable across all of them.
+The repaired jump uses Wisp’s idle sprite as the reference for its brass frame, blue flame, and purple hood.
 
 ## Install
 
