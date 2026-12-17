@@ -1,0 +1,11 @@
+{
+  "id": "reefgleam",
+  "displayName": "Reefgleam",
+  "description": "A low tidal-pool crab that clicks its claws beneath frosted sea-glass plates.",
+  "spriteVersionNumber": 2,
+  "spritesheetPath": "stage-1.webp",
+  "stages": [
+    { "name": "Reefgleam", "minLevel": 0, "spritesheetPath": "stage-1.webp" },
+    { "name": "Breakerglass", "minLevel": 9, "spritesheetPath": "stage-2.webp" }
+  ]
+}

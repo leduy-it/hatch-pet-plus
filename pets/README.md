@@ -2,7 +2,7 @@
 
 Each pet has a full 8×11 v2 atlas with nine animation lanes and 16 cursor-facing frames.
 
-## Wildlife
+## Wildlife · 10 species and 5 evolved forms
 
 ![Wildlife animation preview](../assets/wildlife-keys/wildlife-preview.gif)
 
@@ -14,8 +14,12 @@ Each pet has a full 8×11 v2 atlas with nine animation lanes and 16 cursor-facin
 | [Lumenwing](lumenwing/pet.json) | Woodlands at dusk. Slow hovering and a wing-led greeting. | |
 | [Basaltuff](basaltuff/pet.json) | Rocky ledges. A short, steady stride and a small hop. | |
 | [Kitewisp](kitewisp/pet.json) | Windy ridges. A long glide and a curling tail. | |
+| [Reefgleam](reefgleam/pet.json) | Tidal pools. Frosted sea-glass plates, clicking claws and a low gait. | Breakerglass at level 9 |
+| [Siltpuff](siltpuff/pet.json) | Desert dunes. A striped hood and broad digging paws. | Dunekeeper at level 11 |
+| [Aurorail](aurorail/pet.json) | Ridgelines. A feather tuft, ribbon tail and a fluttering hop. | |
+| [Saltorch](saltorch/pet.json) | Salt pans. Rounded salt crystals and short, apricot-colored legs. | |
 
-The [source sheets and build instructions](../assets/wildlife-keys/) are available for all nine forms.
+Source sheets and build instructions are available for [the first wildlife release](../assets/wildlife-keys/) and [Shore and Dunes](../assets/shore-and-dunes-keys/).
 
 <p align="center">
   <img src="../examples/showcase-lanes.gif" width="960" alt="every pet, every lane">

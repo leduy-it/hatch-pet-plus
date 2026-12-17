@@ -1,0 +1,11 @@
+{
+  "id": "siltpuff",
+  "displayName": "Siltpuff",
+  "description": "A terracotta burrower with a striped ivory hood and paws made for digging.",
+  "spriteVersionNumber": 2,
+  "spritesheetPath": "stage-1.webp",
+  "stages": [
+    { "name": "Siltpuff", "minLevel": 0, "spritesheetPath": "stage-1.webp" },
+    { "name": "Dunekeeper", "minLevel": 11, "spritesheetPath": "stage-2.webp" }
+  ]
+}
