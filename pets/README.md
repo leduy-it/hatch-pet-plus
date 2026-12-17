@@ -21,7 +21,7 @@ Each pet has a full 8×11 v2 atlas with nine animation lanes and 16 cursor-facin
 | [Glasswake](glasswake/pet.json) | Sheltered coastal water. A scalloped bell pulses over short curled arms. | |
 | [Knotling](knotling/pet.json) | Fallen branches. Six quick feet and a thread-wrapped body. | |
 
-Source sheets and build instructions are available for [the first wildlife release](../assets/wildlife-keys/) and [Shore and Dunes](../assets/shore-and-dunes-keys/).
+Source sheets and build instructions are available for [the first wildlife release](../assets/wildlife-keys/), [Shore and Dunes](../assets/shore-and-dunes-keys/), and [Glasswake and Knotling](../assets/tidepool-and-woodland-keys/).
 
 ## More companions
 
