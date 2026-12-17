@@ -1,0 +1,9 @@
+{
+  "id": "knotling",
+  "displayName": "Knotling",
+  "description": "A six-footed woodland weaver with a terracotta knot for an abdomen and moss on its back.",
+  "spriteVersionNumber": 2,
+  "spritesheetPath": "spritesheet.webp",
+  "type": "leaf",
+  "attributes": { "type": "leaf", "hp": 37, "atk": 41, "def": 31, "spd": 66 }
+}

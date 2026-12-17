@@ -1,0 +1,9 @@
+{
+  "id": "glasswake",
+  "displayName": "Glasswake",
+  "description": "A tide-pool jelly whose scalloped bell pulses as it drifts, trailing three curling fins.",
+  "spriteVersionNumber": 2,
+  "spritesheetPath": "spritesheet.webp",
+  "type": "water",
+  "attributes": { "type": "water", "hp": 47, "atk": 27, "def": 40, "spd": 54 }
+}
