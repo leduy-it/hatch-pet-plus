@@ -20,7 +20,7 @@
 | <img src="previews/running-right.gif" width="76"> | `running-right` | **you drag it right** <br><sub>travels right with a walking cadence</sub> | 8 | 159px |
 | <img src="previews/running-left.gif" width="76"> | `running-left` | **you drag it left** <br><sub>the mirror of running-right</sub> | 8 | 159px |
 | <img src="previews/waving.gif" width="76"> | `waving` | greeting <br><sub>a friendly wave</sub> | 4 | 160px |
-| <img src="previews/jumping.gif" width="76"> | `jumping` | **you hover it** <br><sub>a small joyful hop — the most-seen animation</sub> | 5 | 159px |
+| <img src="previews/jumping.gif" width="76"> | `jumping` | **you hover it** <br><sub>crouch, spring, tuck, reach and land</sub> | 5 | 140px |
 | <img src="previews/failed.gif" width="76"> | `failed` | Codex failed or was cancelled <br><sub>deflated, disappointed</sub> | 8 | 159px |
 | <img src="previews/waiting.gif" width="76"> | `waiting` | Codex is blocked on you <br><sub>an expectant, asking pose</sub> | 6 | 159px |
 | <img src="previews/running.gif" width="76"> | `running` | Codex is working / thinking <br><sub>focused effort — *not* foot-running</sub> | 6 | 160px |
@@ -28,7 +28,9 @@
 
 Rows 9 and 10 are the **16 look directions**: as you move your cursor, the pet's head turns to follow it, in 22.5° steps.
 
-The pet is drawn the **same size in every lane** (spread 1%), so it does not visibly resize when you hover or drag it.
+Kiln crouches into a spring, then tucks its clay feet and raises both arms. Its lid rocks
+on the rim, and its feet open again to catch the ground. The apex rises 37 px above the starting
+foot line and lands at that same line. The stamped spiral stays visible in all five poses.
 
 ## All 11 rows
 
@@ -36,21 +38,18 @@ The pet is drawn the **same size in every lane** (spread 1%), so it does not vis
   <img src="contact-sheet.png" width="640" alt="contact sheet">
 </p>
 
-## QA
+## Jump artwork and checks
 
-```
-kiln PASS key=#00FFFF lean=0.0% ring=14% spread=1%
-```
+The [five jump poses](jump-poses.webp) came from built-in ImageGen using Kiln's idle pose and original
+jump strip as references. The brief kept its rounded terracotta shape, three-toed clay feet, belly
+spiral, bead eyes, and little lidded smile. It called for a planted crouch, an upward stretch, a
+feet-tucked apex, feet reaching down, and a cushioned landing. The lid stays in contact with the rim.
 
-`lean` = pixels still tinted by the chroma key · `ring` = background baked into the sprite · `spread` = how much the pet resizes between lanes. All must be near zero.
+All five poses fit their cells and have one connected silhouette at the verification alpha threshold.
+The other 83 cells match the original atlas pixel for pixel. The
+[v2 validation report](validation.json) records the repaired atlas checksum.
 
-## The base art everything was generated from
-
-<p align="center">
-  <img src="base.png" width="260" alt="canonical base">
-</p>
-
-Every one of the 88 drawings in the atlas was generated against this single canonical reference, which is what keeps the identity stable across all of them.
+[Original character art](base.png) · [Jump preview](previews/jumping.gif)
 
 ## Install
 
