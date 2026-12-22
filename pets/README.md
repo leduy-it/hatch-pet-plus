@@ -19,7 +19,7 @@ The pack ID for Gracies is `bunny`. Choose the pet in Codex under Appearance →
 | --- | --- |
 | Desk companions | [Gracies](bunny/), [Inko](inko/), [Blip](blip/), [Kiln](kiln/), [Nimbus](nimbus/), [Pip](pip/), [Mossback](mossback/) |
 | Elemental companions | [Volt](volt/), [Firetail](firetail/), [Dewel](dewel/), [Sprig](sprig/), [Cobble](cobble/), [Wisp → Tollwarden](wisp/) |
-| Woodland and marsh | [Bramblekin](bramblekin/), [Knotling](knotling/), [Lumenwing](lumenwing/), [Mistrill](mistrill/), [Grove line](grove-evo/) |
+| Woodland and marsh | [Bramblekin](bramblekin/), [Knotling](knotling/), [Lumenwing](lumenwing/), [Mistrill](mistrill/), [Spindlefin → Loomwake](spindlefin/), [Grove line](grove-evo/) |
 | Coast and dunes | [Fennelark](fennelark/), [Glasswake](glasswake/), [Reefgleam](reefgleam/), [Saltorch](saltorch/), [Siltpuff](siltpuff/) |
 | Ridges and volcanic slopes | [Aurorail](aurorail/), [Basaltuff](basaltuff/), [Cinderfin](cinderfin/), [Galequill](galequill/), [Kitewisp](kitewisp/) |
 

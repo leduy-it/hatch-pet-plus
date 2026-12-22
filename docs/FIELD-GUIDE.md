@@ -11,6 +11,9 @@ When the pools flood, [Mistrill](../pets/mistrill/pet.json) grows broad gills as
 guides young swimmers through the current. [Bramblekin](../pets/bramblekin/pet.json) gathers seeds
 under its fern scales. As Canopyback, it grows a canopy that shades the forest floor.
 
+- [Spindlefin](../pets/spindlefin/) is a young river dragon with ivory gill ribbons that trail
+  under the flooded roots. At level 11 it becomes Loomwake, spreading broad sail fins and a pleated
+  keel to shelter young swimmers from the current.
 - [Lumenwing](../pets/lumenwing/pet.json) checks on flowers that open after dark.
 - [Knotling](../pets/knotling/pet.json) ties shelters beneath fallen branches, tugging every knot
   with its six feet braced.
@@ -71,6 +74,7 @@ enamel, a grounding collar and a new tail shape as Anodane.
 | [Volt](../pets/volt/) | Anodane | 10 | Its soft fuzz gives way to enamel and a grounding collar. |
 | [Wisp](../pets/wisp/) | Tollwarden | 10 | A lantern becomes a storm signal, with a reflector and bells. |
 | [Siltpuff](../pets/siltpuff/pet.json) | Dunekeeper | 11 | Broader paws and a sturdy hood help it tend shared burrows. |
+| [Spindlefin](../pets/spindlefin/) | Loomwake | 11 | Sail fins and a pleated keel shelter young swimmers from the current. |
 | [Cinderfin](../pets/cinderfin/pet.json) | Furnacefin | 12 | A broad crest marks the path along a warm ridge. |
 
 ## From the field guide to your desk

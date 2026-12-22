@@ -36,6 +36,10 @@ In the desktop app, open **Settings → Pets** (under **Appearance** in some ver
 [Galequill](pets/galequill/) braces into the ridge wind. Mossback gets a stronger takeoff and
 softer landing, and Nimbus checks the weather on a pocket gauge.
 
+[Spindlefin](pets/spindlefin/) is a young river dragon whose ivory gill ribbons trail beneath flooded
+roots. At level 11 it becomes Loomwake, with an extended crest, sail fins and a pleated keel that
+shields smaller swimmers from the current. [See the evolution](pets/spindlefin/evolution.gif)
+
 The previous release brought [Fennelark](pets/fennelark/) to Saltwind and added a second form for Wisp.
 Fennelark carries seeds to sheltered burrows. Wisp becomes [Tollwarden](pets/wisp/) at level 10,
 with a brass reflector that carries its blue light through the harbor fog. [Preview Tollwarden](https://duyle.me/pets#companion=wisp&form=2)
