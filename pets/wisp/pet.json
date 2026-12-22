@@ -1,7 +1,7 @@
 {
   "id": "wisp",
   "displayName": "Wisp",
-  "description": "Wisp — a Codex pet.",
+  "description": "A blue-flame lantern spirit that grows into Tollwarden, a harbor guardian with a brass reflector and bell tassels.",
   "spriteVersionNumber": 2,
   "spritesheetPath": "spritesheet.webp",
   "type": "ghost",
@@ -11,5 +11,31 @@
     "atk": 52,
     "def": 36,
     "spd": 72
-  }
+  },
+  "stages": [
+    {
+      "minLevel": 0,
+      "name": "Wisp",
+      "attributes": {
+        "type": "ghost",
+        "hp": 40,
+        "atk": 52,
+        "def": 36,
+        "spd": 72
+      },
+      "spritesheetPath": "spritesheet.webp"
+    },
+    {
+      "minLevel": 10,
+      "name": "Tollwarden",
+      "attributes": {
+        "type": "ghost",
+        "hp": 54,
+        "atk": 70,
+        "def": 49,
+        "spd": 112
+      },
+      "spritesheetPath": "stage-2.webp"
+    }
+  ]
 }
