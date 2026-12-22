@@ -20,7 +20,7 @@
 | <img src="previews/running-right.gif" width="76"> | `running-right` | **you drag it right** <br><sub>travels right with a walking cadence</sub> | 8 | 157px |
 | <img src="previews/running-left.gif" width="76"> | `running-left` | **you drag it left** <br><sub>the mirror of running-right</sub> | 8 | 159px |
 | <img src="previews/waving.gif" width="76"> | `waving` | greeting <br><sub>a friendly wave</sub> | 4 | 160px |
-| <img src="previews/jumping.gif" width="76"> | `jumping` | **you hover it** <br><sub>a small joyful hop — the most-seen animation</sub> | 5 | 158px |
+| <img src="previews/jumping.gif" width="76"> | `jumping` | **you hover it** <br><sub>a small joyful hop — the most-seen animation</sub> | 5 | 122px |
 | <img src="previews/failed.gif" width="76"> | `failed` | Codex failed or was cancelled <br><sub>deflated, disappointed</sub> | 8 | 158px |
 | <img src="previews/waiting.gif" width="76"> | `waiting` | Codex is blocked on you <br><sub>an expectant, asking pose</sub> | 6 | 158px |
 | <img src="previews/running.gif" width="76"> | `running` | Codex is working / thinking <br><sub>focused effort — *not* foot-running</sub> | 6 | 160px |
@@ -28,7 +28,11 @@
 
 Rows 9 and 10 are the **16 look directions**: as you move your cursor, the pet's head turns to follow it, in 22.5° steps.
 
-The pet is drawn the **same size in every lane** (spread 2%), so it does not visibly resize when you hover or drag it.
+The hop compresses and stretches Mossback within the same cell. Its forepaws lift as it pushes off,
+tuck at the apex, and reach down before the landing. Its feet rise 36 px and return to their original baseline.
+The three mushroom caps, moss fringe, and amber eyes carry through all five poses.
+
+[Jump pose artwork](jump-poses.webp) · [Atlas validation](validation.json)
 
 ## All 11 rows
 
@@ -36,21 +40,15 @@ The pet is drawn the **same size in every lane** (spread 2%), so it does not vis
   <img src="contact-sheet.png" width="640" alt="contact sheet">
 </p>
 
-## QA
+## Source and verification
 
-```
-mossback PASS key=#00FFFF lean=0.0% ring=19% spread=2%
-```
+The five jump poses were redrawn with built-in OpenAI image generation using the current idle
+sprite and old jump strip as references. The brief called for a low crouch, a full spring with
+rising forepaws, tucked paws at the apex, feet reaching down, and a compressed landing. It kept the
+three coral caps and amber eyes on the same moss-covered plush body. The other decoded atlas cells
+were preserved exactly. The Grove line uses the same Mossback atlas.
 
-`lean` = pixels still tinted by the chroma key · `ring` = background baked into the sprite · `spread` = how much the pet resizes between lanes. All must be near zero.
-
-## The base art everything was generated from
-
-<p align="center">
-  <img src="base.png" width="260" alt="canonical base">
-</p>
-
-Every one of the 88 drawings in the atlas was generated against this single canonical reference, which is what keeps the identity stable across all of them.
+The [original character art](base.png) and [new jump reference](jump-poses.webp) are included.
 
 ## Install
 
