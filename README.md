@@ -33,6 +33,12 @@ In the desktop app, open **Settings → Pets** (under **Appearance** in some ver
 
 ## See a pet evolve
 
+This release brings [Fennelark](pets/fennelark/) to Saltwind and adds a second form for Wisp.
+Fennelark carries seeds to sheltered burrows. Wisp becomes [Tollwarden](pets/wisp/) at level 10,
+with a brass reflector that carries its blue light through the harbor fog. [Preview Tollwarden](https://duyle.me/pets#companion=wisp&form=2)
+
+<img src="pets/wisp/evolution.gif" width="420" alt="Wisp transforms into Tollwarden, keeping its blue flame and gaining a broad reflector and bell tassels">
+
 Mistrill becomes Rainwarden at level 8, and Reefgleam hardens into Breakerglass at level 9. Each released form has a complete atlas of its own, so it can hop, turn to follow the pointer, and react to work just like its first form. Single-form pets such as Glasswake have the same full set of animations.
 
 Codex displays the first form. With EvolvePet and its local library set up, the installer also copies the complete evolution line into `~/.agentpet/pets/`. EvolvePet unlocks each form at the level listed in the pack. See which species have playable evolutions and how to build a line of your own. [Evolution guide](docs/EVOLUTION.md) · [EvolvePet](https://github.com/leduy-it/evolvepet)

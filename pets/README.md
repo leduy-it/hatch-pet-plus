@@ -18,9 +18,9 @@ The pack ID for Gracies is `bunny`. Choose the pet in Codex under Appearance →
 | Group | Packs |
 | --- | --- |
 | Desk companions | [Gracies](bunny/), [Inko](inko/), [Blip](blip/), [Kiln](kiln/), [Nimbus](nimbus/), [Pip](pip/), [Mossback](mossback/) |
-| Elemental companions | [Volt](volt/), [Firetail](firetail/), [Dewel](dewel/), [Sprig](sprig/), [Cobble](cobble/), [Wisp](wisp/) |
+| Elemental companions | [Volt](volt/), [Firetail](firetail/), [Dewel](dewel/), [Sprig](sprig/), [Cobble](cobble/), [Wisp → Tollwarden](wisp/) |
 | Woodland and marsh | [Bramblekin](bramblekin/), [Knotling](knotling/), [Lumenwing](lumenwing/), [Mistrill](mistrill/), [Grove line](grove-evo/) |
-| Coast and dunes | [Glasswake](glasswake/), [Reefgleam](reefgleam/), [Saltorch](saltorch/), [Siltpuff](siltpuff/) |
+| Coast and dunes | [Fennelark](fennelark/), [Glasswake](glasswake/), [Reefgleam](reefgleam/), [Saltorch](saltorch/), [Siltpuff](siltpuff/) |
 | Ridges and volcanic slopes | [Aurorail](aurorail/), [Basaltuff](basaltuff/), [Cinderfin](cinderfin/), [Kitewisp](kitewisp/) |
 
 The folders hold each pet's manifest and v2 atlas. Some packs also include an animation demo, contact sheets, or source details. See the [art index](../assets/) for the wildlife source sheets and rebuild commands.

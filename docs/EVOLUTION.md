@@ -38,7 +38,7 @@ Each form is a complete v2 atlas. Every sheet has nine animation rows and sixtee
 - Point the manifest's top-level `spritesheetPath` at the first form.
 - Give each stage its own name and atlas path. Optional `attributes` such as `type`, `hp`, `atk`, `def`, and `spd` describe a form for hosts that use them.
 - A host with levels picks the last stage whose `minLevel` is at or below the current level. A manifest without `stages` supplies one form.
-- The repository installer expects numbered stage files for evolving packs. New packs should use `stage-1.webp`, `stage-2.webp`, and so on.
+- Use numbered stage files for new lines. Existing packs such as Wisp can keep their first form at `spritesheet.webp` and add `stage-2.webp` without renaming the first atlas.
 
 ## Design the relationship between forms
 

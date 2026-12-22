@@ -19,4 +19,4 @@ Note: this dedication covers the ARTWORK ONLY.
 
 - The `hatch-pet` skill bundled in `plugins/hatch-pet-plus/skills/hatch-pet/` is OpenAI's work
   and retains its own licence (see the LICENSE.txt in that directory).
-- The plugin wrapper, installer and documentation in this repository are MIT.
+- The plugin wrapper, installer and documentation in this repository are MIT (see ../LICENSES/MIT.txt).
