@@ -1,0 +1,34 @@
+{
+  "id": "spindlefin",
+  "displayName": "Spindlefin",
+  "description": "A slender Rainwood river-dragon with ivory gill streamers. It grows into Loomwake, a sail-finned guardian of flooded caves.",
+  "spriteVersionNumber": 2,
+  "spritesheetPath": "stage-1.webp",
+  "type": "water",
+  "stages": [
+    {
+      "minLevel": 0,
+      "name": "Spindlefin",
+      "spritesheetPath": "stage-1.webp",
+      "attributes": {
+        "type": "water",
+        "hp": 46,
+        "atk": 34,
+        "def": 38,
+        "spd": 53
+      }
+    },
+    {
+      "minLevel": 11,
+      "name": "Loomwake",
+      "spritesheetPath": "stage-2.webp",
+      "attributes": {
+        "type": "water",
+        "hp": 69,
+        "atk": 48,
+        "def": 69,
+        "spd": 48
+      }
+    }
+  ]
+}
