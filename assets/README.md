@@ -1,94 +1,29 @@
-# Mascot assets — free to use
+# Source artwork
 
-Every mascot here was generated with the `hatch-pet-plus` plugin and is **free for anyone to use**
-(see [LICENSE](./LICENSE) — CC0 / public domain).
+Bunny began with three reference renders. Later mascots started with a silhouette or a single behavior. These folders preserve artwork and the source sheets used to build the animated collection.
 
-Each mascot ships in two forms:
+| Collection | What you can find |
+| --- | --- |
+| [Bunny references](../examples/) | Reference renders, canonical sprite, and the original build previews |
+| [Mascot bases](mascots/) and [mascot studies](mascots-plus/) | Individual character art and transparent cutouts where available |
+| [Original collection keys](collection-keys/) | Neutral, travel, and greeting poses for the desk companions |
+| [Wildlife source sheets](wildlife-keys/) | Marsh, woodland, and ridge species, including the Rainwarden, Canopyback, and Furnacefin forms |
+| [Shore and Dunes](shore-and-dunes-keys/) | Walking and expression sheets for coastal and desert species |
+| [Glasswake and Knotling](tidepool-and-woodland-keys/) | Key poses for the pulsing tidepool bell and six-footed thread weaver |
+| [Elemental studies](../examples/elemental/) and [design specs](../specs/) | Base art and evolution concepts, including forms still in design |
 
-| file | what it is | use it for |
-| --- | --- | --- |
-| `base.png` | raw generation on a flat `#00FF00` chroma background | feeding back into the hatch-pet pipeline as a canonical base |
-| `cutout.png` | despilled, transparent PNG | dropping straight into a game, a slide, a README, an app |
+The [asset notice](LICENSE) lists the mascot artwork covered by CC0. Check the terms for the specific material you want to reuse. The [bundled skill license](../plugins/hatch-pet-plus/skills/hatch-pet/LICENSE.txt) covers the skill.
 
-The `cutout.png` files have been **despilled** — no green fringe, verified at 0.0% chroma
-contamination on the silhouette edge.
+## Build from a reference
 
----
+Use `base.png` as the identity reference for a hatch-pet build. A transparent `cutout.png` works as a standalone illustration. For a ready-to-install animation atlas, see the [pet packs](../pets/).
 
-## Two showcases
+```text
+/hatch-pet use assets/mascots/mossback/base.png as the reference for a new pet
+```
 
-### 1. Six original mascots, six styles
-
-Different creatures, different styles — showing the range of subjects the pipeline handles.
-None of these are animals-with-a-gimmick clichés, and none were built from reference art:
-**they were all invented from a text concept alone.**
-
-| mascot | style | concept |
-| --- | --- | --- |
-| **Mossback** | `plush` | a living cushion of forest floor, with stitched mushroom caps |
-| **Nimbus** | `3d-toy` | a glossy vinyl cloud with a quiff |
-| **Kiln** | `clay` | a pot-bellied terracotta jar-creature with a lid for a hat |
-| **Blip** | `flat-vector` | a one-eyed jelly blob with an antenna |
-| **Pip** | `sticker` | a die-cut sprout bursting out of its seed |
-| **Inko** | `painterly` | a creature made of living ink, with a calligraphic tail |
-
-### 2. Six elemental creatures, and what they evolve into
-
-Six **original** creatures, each a first form with a designed second form. They were invented from a
-text concept alone, and each design was reviewed for derivativeness before it was drawn — because
-this art is CC0, it has to be genuinely ours to give away.
-
-| creature | type | evolves into | what changes |
-| --- | --- | --- | --- |
-| **Volt** | electric | **Anodane** | plush fuzz cures to hard enamel; a copper grounding collar and a ceramic earthing spike |
-| **Firetail** | fire | **Emberkiln** | a kiln-fired ceramic carapace — a furnace that holds its heat, not a lizard carrying a candle |
-| **Dewel** | water | **Dewelm** | the droplet shell crystallises |
-| **Sprig** | leaf | **Verdicoil** | the curled frond unfurls |
-| **Cobble** | rock | **Cairnvault** | the geode in its chest cracks open |
-| **Wisp** | ghost | **Tollwarden** | the hood becomes a cloak, the flame burns cold |
-
-The full art direction for each — the transformation, the identity anchors that must survive it, the
-image prompt, and the stats — is in [`specs/`](../specs/), also free to use.
-
-> **On Pokémon.** These are deliberately *not* Pokémon, and we declined to generate any. Pokémon are
-> Nintendo/Game Freak's intellectual property; we could not license someone else's characters CC0, and
-> handing you art you cannot legally use would be worse than useless.
-
-### 3. One robot, six styles
-
-The *same* mascot concept — **Sprocket**, a small desk-companion robot — rendered in six different
-style presets. This is the clearest demonstration that style is a dial you control, independent of
-the character.
-
-`pixel` · `plush` · `clay` · `flat-vector` · `3d-toy` · `sticker`
-
----
+The wildlife source folders include their rebuild commands. Work against a separate output folder when comparing generated atlases. Some shipped files also have hand-reviewed animation repairs.
 
 ## How hard is each style to cut out?
 
-The pipeline keys the pet off a flat green background into transparent sprite cells. **Soft styles
-key badly.** Measured green contamination on the silhouette edge of a fresh base:
-
-| style | green edge before despill | after despill |
-| --- | --- | --- |
-| `flat-vector` | 9.1% | **0.0%** |
-| `clay` | 11.2% | **0.0%** |
-| `sticker` | 15.0% | **0.0%** |
-| `3d-toy` | 16.1% | **0.0%** |
-| `plush` | 17.1% | **0.0%** |
-| `painterly` | 19.2% | **0.0%** |
-
-Hard geometric edges (`flat-vector`) key cleanest; wispy brush edges (`painterly`) are worst.
-**Every style needs despilling** — none of them are clean out of the box. The despill pass fixes
-all of them completely.
-
----
-
-## Using an asset as a Codex pet
-
-These are single base sprites, not full animated pets. To turn one into a real pet, feed it to the
-plugin as the canonical base and let it generate the animation rows:
-
-```
-/hatch-pet build a pet from assets/mascots/mossback/base.png
-```
+During the original chroma-key tests, flat-vector bases had 9.1% visible green contamination on sampled silhouette edges. Painterly bases reached 19.2%. The despill pass reduced each sample to 0.0%. The [build notes](../docs/LESSONS.md#3-chroma-keying-fur-thresholds-and-lossy-webp) document the measurement and the lossless WebP export.

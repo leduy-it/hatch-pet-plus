@@ -1,6 +1,18 @@
 # Lessons from building custom Codex pets
 
-Everything that went wrong, with the measurements. Written so the next person doesn't repeat it.
+These are field notes from the original Bunny build, the mascot batches, and the first
+evolution integration. They preserve what the tools and hosts did during those builds,
+including behavior that may vary by version. The [documentation index](README.md) leads
+to the current workflow.
+
+Bunny's early renders made the sprites look finished. In motion, a silhouette could
+shrink on a hop, look the wrong way, or pick up a purple fringe. The later evolution
+work exposed a second class of bugs in the host. A thumbnail could stay at stage one
+while the same pet had already evolved in its window.
+
+- Compare the actual file and the actual animation with the result you expect.
+- Measure both alpha edges and pose scale. Geometry covers part of a sprite review.
+- Test an evolution across both a level change and a pet switch.
 
 ---
 
@@ -365,19 +377,17 @@ running processes and ship the corrected scripts as separate copies.
 sheets=$(ls "$src"/spritesheet.webp "$src"/stage-*.webp 2>/dev/null)
 ```
 
-A pet is *either* legacy (`spritesheet.webp`) *or* evolving (`stage-*.webp`), never both — so
-one of those patterns always fails to match, `ls` always exits non-zero, and under `set -e` the
-installer aborted on the **first pet**. It printed its "Pets" header and installed **nothing**,
-including the twelve pets that had nothing to do with evolution.
-
-`|| true` on the assignment. The empty-check on the next line was already there and was never
-reached.
+At the time, each pack used one naming scheme. An unmatched pattern made `ls` return
+a failure under `set -e`, so the installer stopped after printing the "Pets" heading.
+The installer now loops over candidate files and copies the ones that exist. Some newer
+packs keep `spritesheet.webp` as the first form and use numbered files for later forms.
 
 ## 10. A lane's last cell is a loop-closing duplicate
 
-The idle lane is six frames, but the atlas is eight columns wide, and **cell 6 is byte-identical
-to cell 0** — verified on every shipped pet. Cropping "every non-empty cell" gives seven frames
-with frame 0 held twice: a visible hitch on every loop.
+The idle lane plays six frames. In the original sheets, an extra slot sometimes
+held a byte-identical copy of the first frame. Extracting idle by visible cells
+picked up that spare copy and made the loop hitch. Sample the six defined slots
+when rendering a preview.
 
 Corollary for QA: the *contamination* checks must still sweep all eight columns. A baked-in
 background sitting in a cell the app never plays is still a defect, and a checker that only looks

@@ -1,18 +1,23 @@
 # Companion motion extensions
 
-Motion packs supplement the approved Codex v2 atlas. They never change `pet.json`,
-`spriteVersionNumber`, the 8×11 grid, or the original 192×208 cells.
+Inko approaches with a walk, slows to a stop, and can settle down with a small
+breathing loop. These travels and transitions live in an optional clip pack
+beside the original Codex atlas. Codex still reads its v2 atlas and manifest.
 
 ## Runtime
 
-Run `scripts/bootstrap-motion-runtime.sh` from this repository. It creates an
-isolated `.motion-venv` with Pillow 11.1.0. Use the printed interpreter for all
-extraction, alpha checks, contact sheets and packing. No project Python environment
-or image API key is required for deterministic processing.
+Run the setup from the repository root. It creates an isolated
+`.motion-venv` with Pillow 11.1.0 and checks WebP support. Use this interpreter
+for packing, extraction, and contact sheets.
+
+```bash
+python="$(bash scripts/bootstrap-motion-runtime.sh)"
+"$python" scripts/validate-motion-pack.py pets/inko/motion/manifest.json
+```
 
 ## Layout
 
-A published extension lives at `pets/<id>/motion/manifest.json`:
+The motion manifest lives at `pets/<id>/motion/manifest.json`.
 
 ```json
 {
@@ -35,11 +40,11 @@ Each clip is a horizontal row of RGBA cells. Its dimensions must equal
 `cell.width * frames` by `cell.height`. Every frame must contain visible artwork
 and transparent margin on every edge. Paths are relative, local basenames only.
 
-Directions describe the **body's travel direction**, not the original atlas gaze.
-The eventual locomotion set is `n, ne, e, se, s, sw, w, nw`. Missing clips must fall
-back to the original idle atlas, never a fabricated rotation of the whole bitmap.
-Start/stop clips use four frames at 100 ms; walk loops use eight at 120 ms.
-Additional named clips may cover rest, sleep, carry and celebrate.
+A clip's direction describes body travel. The eight directions run clockwise
+from `n` through `nw`. The renderer uses idle from the original atlas when a
+clip is missing. The shipped start and stop clips use four frames at 100 ms.
+Walk loops use eight frames at 120 ms. Other clips cover rest, sleep, carry, and
+celebrate.
 
 ## Acceptance
 
@@ -68,5 +73,6 @@ Generation prompts used original identity and neutral references, one strip per
 job, constant scale/ground, native alpha and no background or symbols. New walking
 rows requested eight grounded alternating steps in the named body direction;
 rest/sleep requested seated/curled gentle breathing; carry requested a wood parcel
-held in both paws. Detailed acceptance and rejected iterations are recorded under
-`docs/qa/`. Only accepted packed assets are published under `pets/*/motion`.
+held in both paws. The [review log](qa/) records acceptance and rejected iterations. See the
+[Bunny clip manifest](../pets/bunny/motion/manifest.json) and
+[Inko clip manifest](../pets/inko/motion/manifest.json) for the published files.

@@ -13,16 +13,11 @@ User-facing inputs are optional. If the user omits a pet name, infer one from th
 
 ## Evolving Pets
 
-A pet may have more than one form, reached by levelling up. See `docs/EVOLUTION.md` for the format.
+A pet can declare a sequence of forms in `pet.json`. Each stage has a `name`, a `minLevel`, and its own complete v2 atlas. Keep the top-level `spritesheetPath` pointed at the first form. Build each stage through the standard pose, registration, and visual QA workflow independently.
 
-- An evolving pet declares `stages` in `pet.json`. Each stage is a **complete 8x11 atlas** unlocked at a `minLevel` — never a variant, patch, or palette swap. There is no layer system and no runtime compositing; the only thing a host can do is choose which sheet to read cells from.
-- `spritesheetPath` always points at stage one, so a host that has never heard of `stages` — Codex itself — loads the pet and shows its first form. Backwards compatibility is the point: a pet without `stages` is unaffected in every respect.
-- Build with `scripts/e2e_evolve.sh <spec.json>`: it builds stage one, generates the evolved base art from stage one's base art plus the evolution prompt, builds stage two through the same pipeline, verifies **both** atlases, and merges them.
-- Budget roughly **23 image generations per evolving pet**. Use `scripts/evolve_all.sh <quota-ceiling> <spec>...` to build several — it checks the Codex quota before each pet and stops rather than exhausting the user's weekly allowance, and reports what it skipped.
+Use the first form as the identity reference for the next. Record the features that carry forward, then change a silhouette, posture, material, or structure that the new form can express in motion. Check the continuity and registration at pet size in each form before packaging.
 
-**An evolution is not the same pet, bigger.** A scaled-up sprite reads as the same creature standing closer. What sells a transformation is a change of **silhouette** and of **character**, chosen for that specific creature: gear it grows, a material it becomes, a light that ignites inside it, a posture it adopts. Size last, if at all. It must still be recognisably the same creature — record the identity anchors that have to survive, and preserve them.
-
-The sprite constraints are not stylistic. Breaking them produces a broken pet: no detached parts (floating sparks, orbs, motes — the chroma-key extractor destroys anything not attached to the body), no wispy strands or smoke (they key out as fringe), nothing finer than ~4px, and the art style never changes between stages — only the creature does.
+The [evolution guide](../../../../docs/EVOLUTION.md) covers the portable merge and preview commands, the manifest, and the host support. An installed skill can also open that guide via the Hatch Pet Plus repository.
 
 ## Existing Inputs And Upgrades
 
