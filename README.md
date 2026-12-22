@@ -33,7 +33,10 @@ In the desktop app, open **Settings → Pets** (under **Appearance** in some ver
 
 ## See a pet evolve
 
-This release brings [Fennelark](pets/fennelark/) to Saltwind and adds a second form for Wisp.
+[Galequill](pets/galequill/) braces into the ridge wind. Mossback gets a stronger takeoff and
+softer landing, and Nimbus checks the weather on a pocket gauge.
+
+The previous release brought [Fennelark](pets/fennelark/) to Saltwind and added a second form for Wisp.
 Fennelark carries seeds to sheltered burrows. Wisp becomes [Tollwarden](pets/wisp/) at level 10,
 with a brass reflector that carries its blue light through the harbor fog. [Preview Tollwarden](https://duyle.me/pets#companion=wisp&form=2)
 

@@ -22,6 +22,8 @@ under its fern scales. As Canopyback, it grows a canopy that shades the forest f
 to mark a safe route through the rocks. [Basaltuff](../pets/basaltuff/pet.json) tests each ledge
 with one hoof, while [Kitewisp](../pets/kitewisp/pet.json) banks into updrafts with its curled tail.
 
+- [Galequill](../pets/galequill/) spreads its four paws and flares its cheek quills when a gust
+  catches it between the basalt spires.
 - [Cobble](../pets/cobble/pet.json) carries moss through the scree and lands with a whole-body crouch.
 - [Firetail](../pets/firetail/pet.json) stores warmth along its tail.
 - [Kiln](../pets/kiln/pet.json) shuffles over warm rock with its lid perched on top.
@@ -50,11 +52,11 @@ mouth of Siltpuff's burrows. It lifts one wing in greeting and tucks both teal f
 ## Familiar companions
 
 [Gracies](../pets/bunny/) is the little rabbit who brings a laptop to work. There is also
-[Inko](../pets/inko/), a creature made of ink, and [Nimbus](../pets/nimbus/), a cloud with a tuft.
+[Inko](../pets/inko/), a creature made of ink, and [Nimbus](../pets/nimbus/), a cloud that taps its little gauge to check the weather.
 [Blip](../pets/blip/) glows as Beacon at level 8. [Volt](../pets/volt/) trades soft fuzz for hard
 enamel, a grounding collar and a new tail shape as Anodane.
 
-[The Grove line](../pets/grove-evo/) connects Pip and Mossback with their existing artwork.
+[The Grove line](../pets/grove-evo/) connects Pip and Mossback. Mossback tucks its paws at the top of its jump.
 [The Sprocket line](../pets/sprocket-evo/) is an earlier style experiment with pixel, vector and
 3D stages. The original six standalone robot packs are still listed in the [pack index](../pets/README.md).
 
