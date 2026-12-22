@@ -19,7 +19,9 @@ The 8x9 `1536x1872` atlas is an intermediate assembly artifact only. Never packa
 - Row `9`: `000`, `022.5`, `045`, `067.5`, `090`, `112.5`, `135`, `157.5` degrees.
 - Row `10`: `180`, `202.5`, `225`, `247.5`, `270`, `292.5`, `315`, `337.5` degrees.
 - `000` means up / 12 o'clock, not neutral/front.
-- Neutral/front is the no-vector deadzone and falls back to idle.
+- Neutral/front is the no-vector deadzone. A v2 atlas can include a dedicated
+  neutral pose at row `0`, column `6` (zero-based). With that cell empty,
+  the renderer uses the idle animation.
 
 ## Local Custom Pet Package
 

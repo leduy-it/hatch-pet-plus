@@ -187,7 +187,9 @@ def main() -> None:
             cell = image.crop((left, top, left + CELL_WIDTH, top + CELL_HEIGHT))
             nontransparent = alpha_nonzero_count(cell)
             used = column_index < frame_count or (
-                is_extended_atlas and (row_index, column_index) == EXTENDED_NEUTRAL_LOOK_FRAME
+                is_extended_atlas
+                and (row_index, column_index) == EXTENDED_NEUTRAL_LOOK_FRAME
+                and nontransparent != 0
             )
             cell_info = {
                 "state": state,
