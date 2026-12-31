@@ -79,12 +79,14 @@ If the installer cannot find `jq`, add this entry to the `plugins` array in `~/.
 
 ### Claude Code
 
-Run these commands inside Claude Code. The plugin uses a working Codex CLI for its image generation workflow.
+Run these commands in a terminal. `--sparse` downloads only the plugin, about 11 MB; without it, Claude Code also downloads the pet artwork, about 360 MB. The plugin uses a working Codex CLI for its image generation workflow.
 
-```text
-/plugin marketplace add leduy-it/hatch-pet-plus
-/plugin install hatch-pet-plus@leduy-pets
+```bash
+claude plugin marketplace add leduy-it/hatch-pet-plus --sparse .claude-plugin plugins
+claude plugin install hatch-pet-plus@leduy-pets
 ```
+
+Then describe a pet inside Claude Code.
 
 ```text
 /hatch-pet a pot-bellied terracotta jar-creature with a lid for a hat, claymation style
